@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061321">
+<title>JARVIS — Personal AI Assistant Project</title>
+<style>
+:root{--bg:#061321;--panel:#091d31;--panel2:#0b263e;--cyan:#20d8ff;--blue:#168bff;--text:#eaf8ff;--muted:#9ab9ce;--line:rgba(32,216,255,.25);--green:#4cffaa;--gold:#ffe66b;--shadow:0 0 28px rgba(0,190,255,.12)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#103657 0%,#061321 48%,#030b14 100%);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.55}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(39,174,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(39,174,255,.12) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent 90%);z-index:-1}
+a{color:inherit;text-decoration:none}.wrap{width:min(1180px,92%);margin:auto}.topbar{position:sticky;top:0;z-index:10;background:rgba(4,16,29,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:1.25rem;font-weight:900;letter-spacing:2px;color:var(--cyan);text-shadow:0 0 18px #00bfff}.brand span{color:white}.navlinks{display:flex;gap:22px;color:var(--muted);font-size:.9rem}.navlinks a:hover{color:var(--cyan)}.menu{display:none;background:none;border:1px solid var(--line);color:var(--cyan);padding:8px 12px;border-radius:9px}
+.hero{padding:76px 0 54px;display:grid;grid-template-columns:1.08fr .92fr;gap:36px;align-items:center}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:3px;font-size:.78rem}.hero h1{font-size:clamp(2.7rem,6vw,5.4rem);line-height:.98;margin:15px 0 20px;letter-spacing:-3px}.hero h1 span{color:var(--cyan);text-shadow:0 0 24px rgba(32,216,255,.55)}.hero p{color:var(--muted);max-width:610px;font-size:1.08rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{border:1px solid var(--cyan);background:linear-gradient(135deg,#087eb9,#06416d);color:white;padding:12px 18px;border-radius:10px;font-weight:800;cursor:pointer;box-shadow:0 0 18px rgba(0,190,255,.16);transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 0 25px rgba(0,190,255,.35)}.btn.secondary{background:transparent;color:var(--cyan)}
+.core{min-height:350px;border:1px solid var(--cyan);border-radius:28px;background:radial-gradient(circle at center,rgba(0,169,255,.18),rgba(4,20,37,.9) 62%);display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 0 45px rgba(0,190,255,.15),inset 0 0 35px rgba(0,190,255,.08)}.core:before,.core:after{content:"";position:absolute;width:260px;height:260px;border:1px solid var(--cyan);border-radius:50%;box-shadow:0 0 25px rgba(0,190,255,.4);animation:spin 18s linear infinite}.core:after{width:310px;height:310px;border-style:dashed;opacity:.45;animation-direction:reverse}.orb{width:180px;height:180px;border-radius:50%;border:2px solid var(--cyan);display:grid;place-items:center;background:radial-gradient(circle,#0e4267,#061321 68%);box-shadow:0 0 35px #009dff,inset 0 0 25px #007bba;z-index:1}.orb .face{font-size:5rem;filter:drop-shadow(0 0 12px var(--cyan))}.core-label{position:absolute;bottom:28px;text-align:center;z-index:2}.core-label strong{display:block;font-size:2rem;color:var(--cyan);letter-spacing:4px}.core-label small{color:var(--muted)}@keyframes spin{to{transform:rotate(360deg)}}
+.section{padding:48px 0}.section-head{margin-bottom:24px}.section-head .eyebrow{font-size:.72rem}.section-head h2{font-size:clamp(1.7rem,3vw,2.5rem);margin:5px 0}.section-head p{color:var(--muted);margin:0;max-width:720px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid var(--line);background:linear-gradient(145deg,rgba(11,38,62,.94),rgba(5,19,34,.94));border-radius:16px;padding:20px;box-shadow:var(--shadow)}.card .ico{font-size:1.65rem}.card h3{margin:8px 0 5px}.card p{color:var(--muted);margin:0;font-size:.94rem}.tag{display:inline-block;margin-top:12px;padding:4px 9px;border-radius:20px;border:1px solid var(--line);color:var(--cyan);font-size:.72rem}
+.demo{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px}.status{display:flex;align-items:center;gap:10px;color:var(--green);font-weight:800}.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}.statline{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0;color:var(--muted)}.statline b{color:var(--text)}.chat{min-height:360px;display:flex;flex-direction:column}.chathead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}.chatlog{flex:1;min-height:230px;max-height:300px;overflow:auto;padding:14px 2px;display:flex;flex-direction:column;gap:12px}.bubble{padding:11px 14px;border-radius:12px;max-width:88%;font-size:.92rem}.bot{background:#0c3552;border:1px solid rgba(32,216,255,.22);align-self:flex-start}.user{background:#075c83;align-self:flex-end}.chatform{display:flex;gap:8px}.chatform input{min-width:0;flex:1;background:#041321;color:white;border:1px solid var(--line);border-radius:9px;padding:12px;outline:none}.chatform input:focus{border-color:var(--cyan)}.chatform button{padding:0 16px}
+.architecture{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:10px;align-items:center}.archbox{padding:18px 10px;text-align:center;border:1px solid var(--cyan);border-radius:12px;background:#08233a}.archbox b{display:block}.archbox small{color:var(--muted)}.arrow{color:var(--cyan);font-size:1.5rem}
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(6,26,44,.9)}.num{color:var(--cyan);font-weight:900;font-size:1.4rem}.step h3{font-size:1rem;margin:5px 0}.step p{color:var(--muted);font-size:.86rem;margin:0}
+.stack{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stackitem{display:flex;gap:13px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(7,28,47,.85)}.stackitem .ico{font-size:1.6rem}.stackitem b{display:block}.stackitem small{color:var(--muted)}
+.note{border-left:3px solid var(--gold);padding:14px 18px;background:rgba(255,230,107,.06);color:#dce8ee;border-radius:0 10px 10px 0;margin-top:18px}.checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px}.check{padding:12px 14px;border:1px solid var(--line);border-radius:10px;color:var(--muted);background:rgba(7,28,47,.7)}.check b{color:var(--green);margin-right:8px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);text-align:center;margin-top:40px}footer strong{color:var(--cyan)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:50px}.core{min-height:300px}.grid,.stack{grid-template-columns:repeat(2,1fr)}.demo{grid-template-columns:1fr}.roadmap{grid-template-columns:repeat(2,1fr)}.architecture{grid-template-columns:1fr}.arrow{transform:rotate(90deg);text-align:center}.navlinks{display:none;position:absolute;top:70px;left:0;right:0;background:#061321;padding:18px 4%;flex-direction:column;border-bottom:1px solid var(--line)}.navlinks.show{display:flex}.menu{display:block}}
+@media(max-width:520px){.grid,.stack,.roadmap,.checklist{grid-template-columns:1fr}.hero h1{letter-spacing:-1px}.core{min-height:270px}.orb{width:145px;height:145px}.core:before{width:215px;height:215px}.core:after{width:250px;height:250px}.chatform button{padding:0 11px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap nav">
+  <a class="brand" href="#home">J.A.R.V.I.S<span> / AI</span></a>
+  <nav class="navlinks" id="navlinks"><a href="#about">Overview</a><a href="#features">Capabilities</a><a href="#demo">Interface</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a><a href="#build">What We Need</a></nav>
+  <button class="menu" id="menuBtn" aria-label="Open navigation">☰</button>
+</div></header>
+
+<main>
+<section class="wrap hero" id="home">
+ <div><div class="eyebrow">PERSONAL AI ASSISTANT PROJECT</div>
+  <h1>BUILD YOUR<br><span>JARVIS</span></h1>
+  <p>A personal AI assistant inspired by JARVIS. The goal is to create an assistant that can understand voice and text, answer questions, remember useful information, help with computer tasks, search the internet, and automate selected workflows.</p>
+  <div class="actions"><a class="btn" href="#roadmap">Explore the roadmap ↘</a><a class="btn secondary" href="#demo">Open interface demo</a></div>
+ </div>
+ <div class="core"><div class="orb"><div class="face">◉</div></div><div class="core-label"><strong>JARVIS</strong><small>YOUR PERSONAL AI COMPANION</small></div></div>
+</section>
+
+<section class="wrap section" id="about">
+ <div class="section-head"><div class="eyebrow">01 / PROJECT OVERVIEW</div><h2>What is this project?</h2><p>JARVIS is planned as a modular assistant: the website is its control panel, while a separate Python backend handles the AI, voice pipeline, memory, and approved computer actions.</p></div>
+ <div class="grid">
+  <article class="card"><div class="ico">🎯</div><h3>Main goal</h3><p>Build one assistant that can communicate naturally and help with everyday digital tasks from a single interface.</p></article>
+  <article class="card"><div class="ico">🧩</div><h3>Modular system</h3><p>Each capability is a separate module, making it easier to test, improve, or replace components.</p></article>
+  <article class="card"><div class="ico">🔐</div><h3>Controlled actions</h3><p>Ask for confirmation before sensitive actions. Keep private data and API keys on the backend, not in browser code.</p></article>
+ </div>
+</section>
+
+<section class="wrap section" id="features">
+ <div class="section-head"><div class="eyebrow">02 / CAPABILITIES</div><h2>What JARVIS can do</h2><p>These are the planned capabilities. Some require backend services and permissions before they will work for real.</p></div>
+ <div class="grid">
+  <article class="card"><div class="ico">🎙️</div><h3>Voice conversation</h3><p>Listen to a user's speech, convert it to text, generate a response, and speak the answer aloud.</p><span class="tag">STT + TTS</span></article>
+  <article class="card"><div class="ico">🧠</div><h3>AI brain</h3><p>Understand requests, reason about tasks, answer questions, and choose the right assistant tool.</p><span class="tag">LLM API</span></article>
+  <article class="card"><div class="ico">💾</div><h3>Long-term memory</h3><p>Save selected preferences and project information, then retrieve relevant details when needed.</p><span class="tag">Database</span></article>
+  <article class="card"><div class="ico">🖥️</div><h3>Computer control</h3><p>With permission, open selected applications, organize files, and perform carefully limited workflows.</p><span class="tag">Approved actions</span></article>
+  <article class="card"><div class="ico">🌐</div><h3>Internet search</h3><p>Find current information online and summarize useful results with source links.</p><span class="tag">Search API</span></article>
+  <article class="card"><div class="ico">⚙️</div><h3>Task automation</h3><p>Run repeatable workflows such as preparing folders or generating reports, with confirmation when needed.</p><span class="tag">Automation</span></article>
+  <article class="card"><div class="ico">📊</div><h3>Futuristic dashboard</h3><p>Show chat, assistant status, recent activity, enabled modules, and system information.</p><span class="tag">Web interface</span></article>
+  <article class="card"><div class="ico">📷</div><h3>Camera & vision</h3><p>Optional module to analyze an image supplied by the user or a supported camera source.</p><span class="tag">Optional module</span></article>
+  <article class="card"><div class="ico">🛡️</div><h3>Safety & permissions</h3><p>Use an allowlist, confirmations, logs, and clear permission boundaries for computer actions.</p><span class="tag">Essential</span></article>
+ </div>
+</section>
+
+<section class="wrap section" id="demo">
+ <div class="section-head"><div class="eyebrow">03 / WEBSITE INTERFACE</div><h2>JARVIS control panel</h2><p>This is a front-end demonstration. The chat below uses sample replies; it is not connected to the real AI backend yet.</p></div>
+ <div class="demo">
+  <aside class="card">
+   <div class="status"><span class="dot"></span> FRONTEND ONLINE</div>
+   <div class="statline"><span>AI backend</span><b style="color:var(--gold)">Not connected</b></div>
+   <div class="statline"><span>Voice module</span><b>Planned</b></div>
+   <div class="statline"><span>Memory module</span><b>Planned</b></div>
+   <div class="statline"><span>Computer control</span><b>Disabled</b></div>
+   <div class="statline"><span>Interface</span><b style="color:var(--green)">Ready</b></div>
+   <p style="color:var(--muted);font-size:.84rem;margin-bottom:0">When the backend is built, these status indicators can be connected to real health-check endpoints.</p>
+  </aside>
+  <div class="card chat">
+   <div class="chathead"><div><b>◉ JARVIS CONSOLE</b><div style="color:var(--muted);font-size:.8rem">Interactive UI preview</div></div><span class="tag">DEMO MODE</span></div>
+   <div class="chatlog" id="chatlog" aria-live="polite"><div class="bubble bot">Good day. JARVIS interface demo is ready. Try asking what this project is designed to do.</div></div>
+   <form class="chatform" id="chatform"><input id="chatinput" autocomplete="off" placeholder="Type a message to JARVIS..." aria-label="Message"><button class="btn" type="submit">Send</button></form>
+  </div>
+ </div>
+</section>
+
+<section class="wrap section" id="architecture">
+ <div class="section-head"><div class="eyebrow">04 / SYSTEM ARCHITECTURE</div><h2>How the system connects</h2><p>The browser sends a request to the Python backend. The backend coordinates the AI model, memory, voice services, and permitted tools, then returns a response.</p></div>
+ <div class="architecture">
+  <div class="archbox"><div>👤</div><b>User / Website</b><small>Voice or text input</small></div><div class="arrow">➜</div>
+  <div class="archbox"><div>⚡</div><b>Python + FastAPI</b><small>Backend / API routes</small></div><div class="arrow">➜</div>
+  <div class="archbox"><div>🧠</div><b>JARVIS AI Core</b><small>Model + memory + tools</small></div><div class="arrow">➜</div>
+  <div class="archbox"><div>🛠️</div><b>Actions / Response</b><small>Reply, speech, approved tasks</small></div>
+ </div>
+ <div class="note"><b>Important:</b> The HTML page is only the interface. Real AI replies, persistent memory, voice services, internet search, and computer control need a backend and external services. Never put secret API keys in this HTML file.</div>
+</section>
+
+<section class="wrap section" id="roadmap">
+ <div class="section-head"><div class="eyebrow">05 / DEVELOPMENT ROADMAP</div><h2>Build it step by step</h2><p>Start with a reliable text assistant, then add more complex features after each stage works.</p></div>
+ <div class="roadmap">
+  <article class="step"><div class="num">01</div><h3>AI Brain</h3><p>Set up Python, connect an AI API, and return text responses.</p></article>
+  <article class="step"><div class="num">02</div><h3>Voice</h3><p>Add speech-to-text and text-to-speech for voice conversations.</p></article>
+  <article class="step"><div class="num">03</div><h3>Memory</h3><p>Add a database to save and retrieve selected information.</p></article>
+  <article class="step"><div class="num">04</div><h3>Dashboard</h3><p>Connect the website chat and status panel to backend endpoints.</p></article>
+  <article class="step"><div class="num">05</div><h3>Computer control</h3><p>Add a small set of allowlisted actions with user confirmation.</p></article>
+  <article class="step"><div class="num">06</div><h3>Internet search</h3><p>Connect a search service and show source links in answers.</p></article>
+  <article class="step"><div class="num">07</div><h3>Automation</h3><p>Create reusable workflows, logs, and permission checks.</p></article>
+  <article class="step"><div class="num">08</div><h3>Advanced JARVIS</h3><p>Combine modules, test reliability, and personalize the experience.</p></article>
+ </div>
+</section>
+
+<section class="wrap section" id="build">
+ <div class="section-head"><div class="eyebrow">06 / REQUIREMENTS</div><h2>What we need to make JARVIS</h2><p>Suggested components based on the project plan. Choose services based on budget, availability, and the features you want to build first.</p></div>
+ <div class="stack">
+  <div class="stackitem"><div class="ico">🐍</div><div><b>Python</b><small>Main backend language</small></div></div>
+  <div class="stackitem"><div class="ico">🚀</div><div><b>FastAPI</b><small>Backend web framework</small></div></div>
+  <div class="stackitem"><div class="ico">🤖</div><div><b>OpenAI / Groq</b><small>AI model provider (choose one)</small></div></div>
+  <div class="stackitem"><div class="ico">🎧</div><div><b>Speech recognition</b><small>Example: Groq Whisper or another STT service</small></div></div>
+  <div class="stackitem"><div class="ico">🔊</div><div><b>Text-to-speech</b><small>Example: Fish Audio or another TTS service</small></div></div>
+  <div class="stackitem"><div class="ico">🌐</div><div><b>HTML / CSS / JavaScript</b><small>Website and dashboard</small></div></div>
+  <div class="stackitem"><div class="ico">🗃️</div><div><b>SQLite / PostgreSQL</b><small>Persistent memory and settings</small></div></div>
+  <div class="stackitem"><div class="ico">🔎</div><div><b>Search provider</b><small>Web search API for current information</small></div></div>
+  <div class="stackitem"><div class="ico">🖥️</div><div><b>Computer automation library</b><small>Only for explicitly permitted actions</small></div></div>
+ </div>
+ <h3 style="margin:28px 0 14px">Development checklist</h3>
+ <div class="checklist">
+  <div class="check"><b>✓</b> A Windows laptop or PC</div><div class="check"><b>✓</b> Python installed</div>
+  <div class="check"><b>✓</b> Code editor (such as VS Code)</div><div class="check"><b>✓</b> Internet connection</div>
+  <div class="check"><b>✓</b> API account and securely stored key</div><div class="check"><b>✓</b> Backend project folder and dependencies</div>
+  <div class="check"><b>✓</b> A test plan for each module</div><div class="check"><b>✓</b> Permission and privacy rules</div>
+ </div>
+</section>
+
+<section class="wrap section">
+ <div class="card" style="text-align:center;padding:32px">
+  <div class="eyebrow">THE FINAL TARGET</div><h2 style="font-size:2rem;margin:8px">A useful, reliable personal AI assistant.</h2>
+  <p style="color:var(--muted);max-width:760px;margin:0 auto 18px">A single interface for voice and text conversations, helpful answers, selected memory, internet research, and carefully controlled computer workflows.</p>
+  <a class="btn" href="#home">Back to top ↑</a>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><strong>J.A.R.V.I.S</strong> — Personal AI Assistant Project<br><small>Project concept and interface prototype • Built with HTML, CSS & JavaScript</small></div></footer>
+
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const navlinks=document.getElementById('navlinks');
+menuBtn.addEventListener('click',()=>navlinks.classList.toggle('show'));
+navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navlinks.classList.remove('show')));
+
+const form=document.getElementById('chatform');
+const input=document.getElementById('chatinput');
+const log=document.getElementById('chatlog');
+function addBubble(text,kind){const el=document.createElement('div');el.className='bubble '+kind;el.textContent=text;log.appendChild(el);log.scrollTop=log.scrollHeight;}
+function demoReply(message){
+ const m=message.toLowerCase();
+ if(m.includes('hello')||m.includes('hi')) return 'Hello! I am the JARVIS interface demo. My real AI backend has not been connected yet.';
+ if(m.includes('can you do')||m.includes('capabilit')||m.includes('feature')) return 'The planned modules are AI chat, voice input and output, memory, internet search, a dashboard, and permission-controlled automation.';
+ if(m.includes('backend')||m.includes('connect')) return 'The backend will be built with Python and FastAPI. The website will send messages to an API endpoint, and the backend will call the selected AI model.';
+ if(m.includes('memory')) return 'Memory will need a database such as SQLite or PostgreSQL, plus clear controls for what information is saved.';
+ if(m.includes('voice')) return 'Voice needs speech-to-text to understand you and text-to-speech to speak the answer. These services are planned, not active in this demo.';
+ if(m.includes('computer')||m.includes('control')) return 'Computer control should start with a small allowlist of safe actions and ask for confirmation before making changes.';
+ return 'I received your message. This is a front-end demo, so connect the Python/FastAPI backend and an AI model to enable real intelligent responses.';
+}
+form.addEventListener('submit',e=>{e.preventDefault();const message=input.value.trim();if(!message)return;addBubble(message,'user');input.value='';setTimeout(()=>addBubble(demoReply(message),'bot'),250);});
+</script>
+</body>
+</html>
